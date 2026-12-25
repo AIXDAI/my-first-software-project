@@ -3,6 +3,59 @@ const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
 
+// Load previously saved tasks
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+// Save tasks to browser storage
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+// Display all tasks
+function renderTasks() {
+  list.innerHTML = "";
+
+  tasks.forEach(function(task) {
+    const li = document.createElement("li");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+
+    const text = document.createElement("span");
+    text.textContent = task.text;
+
+    if (task.completed) {
+      text.classList.add("completed");
+    }
+
+    checkbox.addEventListener("change", function() {
+      task.completed = checkbox.checked;
+      saveTasks();
+      renderTasks();
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", function() {
+      tasks = tasks.filter(function(t) {
+        return t.id !== task.id;
+      });
+
+      saveTasks();
+      renderTasks();
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(text);
+    li.appendChild(deleteButton);
+
+    list.appendChild(li);
+  });
+}
+
+// Add a new task
 form.addEventListener("submit", function(event) {
   event.preventDefault();
 
@@ -12,40 +65,19 @@ form.addEventListener("submit", function(event) {
     return;
   }
 
-  // Create a task element
-  const task = document.createElement("li");
+  const newTask = {
+    id: crypto.randomUUID(),
+    text: taskText,
+    completed: false
+  };
 
-  // Create the checkbox
-const checkbox = document.createElement("input");
-checkbox.type = "checkbox";
+  tasks.push(newTask);
 
-checkbox.addEventListener("change", function() {
-  text.classList.toggle("completed", checkbox.checked);
-});
+  saveTasks();
+  renderTasks();
 
-  // Create the task text
-  const text = document.createElement("span");
-  text.textContent = taskText;
-
-  // Create the delete button
-  const deleteButton = document.createElement("button");
-  deleteButton.textContent = "Delete";
-
-  // Add click event to the delete button
-  deleteButton.addEventListener("click", function() {
-    task.remove();
-  });
-
-  // Add text and button to the task
-  
-task.appendChild(checkbox);
-task.appendChild(text);
-task.appendChild(deleteButton);
-
-
-  // Add task to the list
-  list.appendChild(task);
-
-  // Clear the input
   input.value = "";
 });
+
+// Display saved tasks when the page loads
+renderTasks();
