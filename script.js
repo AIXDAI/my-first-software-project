@@ -3,8 +3,20 @@ const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
 
-// Load previously saved tasks
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+let tasks = [];
+
+try {
+  const savedData = localStorage.getItem("tasks");
+  const parsedData = savedData ? JSON.parse(savedData) : [];
+
+  if (Array.isArray(parsedData)) {
+    tasks = parsedData;
+  }
+} catch (error) {
+  console.error("Failed to load tasks:", error);
+}
+
 
 // Save tasks to browser storage
 function saveTasks() {

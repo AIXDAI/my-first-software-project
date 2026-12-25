@@ -34,9 +34,6 @@ button {
   cursor: pointer;
 }
 
-li {
-  margin-top: 12px;
-}
 
 li {
   display: flex;
@@ -46,6 +43,7 @@ li {
   padding: 10px;
   background: #f9fafb;
   border-radius: 6px;
+  margin-top: 12px;
 }
 
 li span {
