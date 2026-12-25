@@ -62,3 +62,15 @@ li button {
 li button:hover {
   background: #dc2626;
 }
+
+.completed {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+li input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
