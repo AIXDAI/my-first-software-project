@@ -25,16 +25,16 @@ function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+
+// Display all tasks
+function renderTasks() {
+  list.innerHTML = "";
+  
 const remaining = tasks.filter(function(task) {
   return !task.completed;
 }).length;
 
 counter.textContent = remaining + " tasks remaining";
-
-// Display all tasks
-function renderTasks() {
-  list.innerHTML = "";
-
   tasks.forEach(function(task) {
     const li = document.createElement("li");
 
