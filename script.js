@@ -2,6 +2,8 @@
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
+const counter = document.getElementById("task-counter");
+
 
 
 let tasks = [];
@@ -22,6 +24,12 @@ try {
 function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
+
+const remaining = tasks.filter(function(task) {
+  return !task.completed;
+}).length;
+
+counter.textContent = remaining + " tasks remaining";
 
 // Display all tasks
 function renderTasks() {
