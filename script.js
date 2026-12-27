@@ -29,12 +29,13 @@ function saveTasks() {
 // Display all tasks
 function renderTasks() {
   list.innerHTML = "";
-  
-const remaining = tasks.filter(function(task) {
-  return !task.completed;
-}).length;
 
-counter.textContent = remaining + " tasks remaining";
+  const remaining = tasks.filter(function(task) {
+    return !task.completed;
+  }).length;
+
+  counter.textContent = remaining + " tasks remaining";
+
   tasks.forEach(function(task) {
     const li = document.createElement("li");
 
